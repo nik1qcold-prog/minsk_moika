@@ -10,19 +10,13 @@ from aiogram.types import (
     WebAppInfo,
 )
 
-# Вставь сюда токен из @BotFather или задай переменную окружения BOT_TOKEN
-BOT_TOKEN = os.getenv("BOT_TOKEN", "ВАШ_ТОКЕН_ИЗ_BOTFATHER")
-
-# Ссылка на твой задеплоенный index.html (GitHub Pages / HTTPS)
-WEBAPP_URL = os.getenv("WEBAPP_URL", "https://ваш-логин.github.io/carwash-miniapp/")
-
-# Telegram ID владельца / управляющего автомойки для перехвата низких оценок (1-3★)
-OWNER_CHAT_ID = int(os.getenv("OWNER_CHAT_ID", "0"))
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9072652097:AAEYR4AHL45QtdVBNPImY24hHoJCP8VqyDQ")
+WEBAPP_URL = os.getenv("WEBAPP_URL", "https://nik1qcold-prog.github.io/minsk_moika/")
+OWNER_CHAT_ID = int(os.getenv("OWNER_CHAT_ID", "5516465866"))
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
-# Простая база в памяти: {user_id: {"balance": 15, "ref_by": None, "referrals": []}}
 users_db: dict[int, dict] = {}
 
 
@@ -87,21 +81,13 @@ async def cmd_start(message: Message):
                     pass
 
     await message.answer(
-        "Добро пожаловать в Клуб водителей автомойки.
-
-"
-        f"На вашем бонусном счёте: {user['balance']} BYN.
-"
-        "Жми кнопку ниже, чтобы открыть колесо бонусов и пакеты, или используй команды:
-"
-        "/spin — рулетка бонусов
-"
-        "/packs — выгодные пакеты и допы
-"
-        "/rate — оценить визит
-"
-        "/balance — проверить баланс
-"
+        "Добро пожаловать в Клуб водителей автомойки.\n\n"
+        f"На вашем бонусном счёте: {user['balance']} BYN.\n"
+        "Жми кнопку ниже, чтобы открыть колесо бонусов и пакеты, или используй команды:\n"
+        "/spin — рулетка бонусов\n"
+        "/packs — выгодные пакеты и допы\n"
+        "/rate — оценить визит\n"
+        "/balance — проверить баланс\n"
         "/ref — реферальная ссылка",
         reply_markup=main_keyboard(),
     )
@@ -110,18 +96,12 @@ async def cmd_start(message: Message):
 @dp.message(Command("help"))
 async def cmd_help(message: Message):
     await message.answer(
-        "Доступные команды бота:
-"
-        "/start — запуск и приветствие
-"
-        "/spin — крутить колесо бонусов на мойку
-"
-        "/packs — абонементы и пакеты доп. услуг
-"
-        "/rate — оценка мойки (1–3★ уходит управляющему, 4–5★ — на Карты)
-"
-        "/balance — текущий бонусный баланс в BYN
-"
+        "Доступные команды бота:\n"
+        "/start — запуск и приветствие\n"
+        "/spin — крутить колесо бонусов на мойку\n"
+        "/packs — абонементы и пакеты доп. услуг\n"
+        "/rate — оценка мойки (1–3★ уходит управляющему, 4–5★ — на Карты)\n"
+        "/balance — текущий бонусный баланс в BYN\n"
         "/ref — ссылка для приглашения друзей (+10 BYN обоим)",
         reply_markup=main_keyboard(),
     )
@@ -131,8 +111,7 @@ async def cmd_help(message: Message):
 async def cmd_balance(message: Message):
     user = get_user(message.from_user.id)
     await message.answer(
-        f"Ваш текущий баланс: {user['balance']} BYN.
-"
+        f"Ваш текущий баланс: {user['balance']} BYN.\n"
         f"Приглашено друзей: {len(user['referrals'])}.",
         reply_markup=main_keyboard(),
     )
@@ -149,15 +128,10 @@ async def cmd_spin(message: Message):
 @dp.message(Command("packs"))
 async def cmd_packs(message: Message):
     await message.answer(
-        "Выгодные предложения для водителей:
-"
-        "• Абонемент «4 мойки по цене 3» — экономия до 25 BYN
-"
-        "• Пакет «Антидождь + чернение шин» — экономия 12 BYN
-"
-        "• Озонация салона + уход за кожей — экономия 15 BYN
-
-"
+        "Выгодные предложения для водителей:\n"
+        "• Абонемент «4 мойки по цене 3» — экономия до 25 BYN\n"
+        "• Пакет «Антидождь + чернение шин» — экономия 12 BYN\n"
+        "• Озонация салона + уход за кожей — экономия 15 BYN\n\n"
         "Выберите нужные позиции внутри приложения по кнопке «Открыть Клуб водителей».",
         reply_markup=main_keyboard(),
     )
@@ -166,8 +140,7 @@ async def cmd_packs(message: Message):
 @dp.message(Command("rate"))
 async def cmd_rate(message: Message):
     await message.answer(
-        "Оцените качество мойки от 1 до 5 звёзд в мини-приложении.
-"
+        "Оцените качество мойки от 1 до 5 звёзд в мини-приложении.\n"
         "Оценки 1–3★ передаются лично управляющему, а за 4–5★ начисляется +10 BYN.",
         reply_markup=main_keyboard(),
     )
@@ -179,11 +152,8 @@ async def cmd_ref(message: Message):
     user_id = message.from_user.id
     link = f"https://t.me/{me.username}?start=ref_{user_id}"
     await message.answer(
-        "Ваша реферальная ссылка для друзей-водителей:
-"
-        f"{link}
-
-"
+        "Ваша реферальная ссылка для друзей-водителей:\n"
+        f"{link}\n\n"
         "За каждого друга по ссылке — +10 BYN вам и +10 BYN другу на мойку.",
         reply_markup=main_keyboard(),
     )
